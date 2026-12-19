@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Dino Alphabet Adventure — Dino Egg Surprise</title>
+<!-- Online Google Fonts fallback (non-blocking when offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  /* Local Font Support (when font files are placed directly in DINO ALPHABET ADVENTURE) */
+  @font-face {
+    font-family: 'Balsamiq Sans';
+    src: local('Balsamiq Sans'), local('BalsamiqSans-Regular'),
+         url('BalsamiqSans-Regular.woff2') format('woff2'),
+         url('BalsamiqSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Balsamiq Sans';
+    src: local('Balsamiq Sans Bold'), local('BalsamiqSans-Bold'),
+         url('BalsamiqSans-Bold.woff2') format('woff2'),
+         url('BalsamiqSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Londrina Solid';
+    src: local('Londrina Solid'), local('LondrinaSolid-Regular'),
+         url('LondrinaSolid-Regular.woff2') format('woff2'),
+         url('LondrinaSolid-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Londrina Solid';
+    src: local('Londrina Solid Black'), local('LondrinaSolid-Black'),
+         url('LondrinaSolid-Black.woff2') format('woff2'),
+         url('LondrinaSolid-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --font-main: 'Balsamiq Sans', 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+    --font-btn: 'Londrina Solid', 'Impact', 'Arial Black', sans-serif;
+    --cream: #fffdf5;
+    --cream-card: rgba(255, 253, 245, 0.94);
+    --brown-border: #6d4c41;
+    --text-dark: #263238;
+    --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background-color: #2c5e2e;
+    background-image: url('dino-jungle-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(10, 32, 14, 0.36) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .screen.active {
+    display: flex;
+    animation: screenFade 0.28s ease-out;
+  }
+
+  @keyframes screenFade {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ==================== BUTTONS — LONDRINA SOLID ONLY ==================== */
+  .game-btn {
+    font-family: var(--font-btn);
+    letter-spacing: 0.03em;
+    font-size: clamp(0.88rem, 1.15vw, 1.12rem);
+    color: #ffffff;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.72), 0 0 2px #000;
+    background-color: #43a047;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 2.5px solid #fff8e1;
+    border-radius: 14px;
+    padding: 0.36em 0.78em;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(45, 25, 10, 0.45), 0 6px 10px rgba(0, 0, 0, 0.24);
+    transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .game-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.07);
+  }
+  .game-btn:active:not(:disabled) {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 2px 0 rgba(45, 25, 10, 0.45);
+  }
+  .game-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    filter: grayscale(0.45);
+    transform: none;
+  }
+
+  .btn-img-start { background-image: url('btn-start.png'), linear-gradient(180deg, #66bb6a, #2e7d32); }
+  .btn-img-hatch { background-image: url('btn-hatch-egg.png'), linear-gradient(180deg, #ffa726, #ef6c00); font-size: clamp(0.96rem, 1.3vw, 1.24rem); padding: 0.4em 0.95em; }
+  .btn-img-pause { background-image: url('btn-pause.png'), linear-gradient(180deg, #ffca28, #f57f17); }
+  .btn-img-resume { background-image: url('btn-resume.png'), linear-gradient(180deg, #42a5f5, #1565c0); }
+  .btn-img-reset { background-image: url('btn-reset.png'), linear-gradient(180deg, #ef5350, #c62828); }
+  .btn-img-review { background-image: url('btn-review.png'), linear-gradient(180deg, #ab47bc, #6a1b9a); }
+  .btn-img-play-again { background-image: url('btn-play-again.png'), linear-gradient(180deg, #66bb6a, #2e7d32); }
+  .btn-img-teacher-check { background-image: url('btn-teacher-check.png'), linear-gradient(180deg, #26a69a, #00695c); }
+  .btn-img-settings { background-image: url('btn-settings.png'), linear-gradient(180deg, #29b6f6, #0277bd); }
+  .btn-img-back { background-image: url('btn-back.png'), linear-gradient(180deg, #8d6e63, #4e342e); }
+  .btn-img-clear { background-image: url('btn-clear-history.png'), linear-gradient(180deg, #e53935, #b71c1c); }
+
+  .music-toggle-btn {
+    font-family: var(--font-btn);
+    font-size: clamp(0.88rem, 1.15vw, 1.1rem);
+    background: linear-gradient(180deg, #fff8e1, #ffe082);
+    color: #4e342e;
+    border: 2.5px solid #8d6e63;
+    border-radius: 999px;
+    padding: 5px 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .music-toggle-btn.off {
+    background: linear-gradient(180deg, #eceff1, #cfd8dc);
+    color: #546e7a;
+    border-color: #78909c;
+  }
+
+  /* ==================== 1. MAIN MENU SCREEN ==================== */
+  #screen-menu {
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4vh 2.5vw 2vh;
+  }
+
+  .menu-top-controls {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 6;
+  }
+
+  .menu-hero-stack {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.8vh;
+    position: relative;
+    z-index: 4;
+    min-height: 0;
+  }
+
+  /* BIG DOMINANT OFFICIAL LOGO */
+  .menu-logo-container {
+    width: min(82vw, 1080px);
+    height: min(56vh, 520px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: logoFloat 3.8s ease-in-out infinite;
+  }
+  .menu-logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 24px rgba(0,0,0,0.45));
+  }
+  .logo-missing-box {
+    display: none;
+    background: #ffebee;
+    border: 3px dashed #c62828;
+    color: #b71c1c;
+    padding: 16px 24px;
+    border-radius: 16px;
+    font-weight: 700;
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .menu-cta-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    z-index: 6;
+  }
+  .menu-cta-row .game-btn {
+    font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+    min-width: 175px;
+    min-height: 50px;
+    padding: 0.44em 1.2em;
+  }
+
+  .menu-character {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.38));
+  }
+  .menu-rexy-welcome {
+    left: 2vw;
+    bottom: 1.5vh;
+    width: clamp(135px, 17vw, 255px);
+    max-height: 40vh;
+    animation: rexyIdleBob 3.1s ease-in-out infinite;
+  }
+  .menu-egg-hero {
+    right: 2.5vw;
+    bottom: 2vh;
+    width: clamp(110px, 13.5vw, 200px);
+    max-height: 34vh;
+    animation: eggGentleSway 3.5s ease-in-out infinite;
+  }
+  .menu-ptera-sky {
+    top: 2vh;
+    left: 4vw;
+    width: clamp(80px, 9.5vw, 140px);
+    animation: pteraGlide 4.4s ease-in-out infinite;
+  }
+  .menu-tricky-side {
+    right: 15vw;
+    bottom: 1.5vh;
+    width: clamp(95px, 11vw, 165px);
+  }
+
+  @keyframes rexyIdleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes eggGentleSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes pteraGlide {
+    0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+    50% { transform: translate(10px, -8px) rotate(3deg); }
+  }
+
+  /* ==================== 2. GAMEPLAY SCREEN (ALL MAIN BUTTONS IN HEADER) ==================== */
+  #screen-game {
+    padding: 1vh 1.6vw 1.4vh;
+    gap: 1vh;
+  }
+
+  .game-top-header {
+    width: 100%;
+    background: rgba(255, 253, 245, 0.94);
+    border: 3.5px solid var(--brown-border);
+    border-radius: 20px;
+    padding: 6px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-soft);
+    z-index: 10;
+  }
+
+  .header-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand-logo {
+    height: clamp(38px, 5.2vh, 54px);
+    max-width: 190px;
+    display: flex;
+    align-items: center;
+  }
+  .header-brand-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hud-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff8e1;
+    border: 2.5px solid #ffb300;
+    border-radius: 14px;
+    padding: 3px 12px;
+  }
+  .hud-badge img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .hud-meta-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6d4c41;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .hud-meta-val {
+    font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+    font-weight: 700;
+    color: #1b5e20;
+    line-height: 1.1;
+  }
+  .hud-badge.low-time {
+    background: #ffebee;
+    border-color: #d32f2f;
+    animation: lowTimerPulse 0.6s ease-in-out infinite;
+  }
+  .hud-badge.low-time .hud-meta-val {
+    color: #c62828;
+  }
+  @keyframes lowTimerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .header-buttons-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-top: 2px dashed #e0d6c8;
+    padding-top: 5px;
+  }
+  .header-btn-cluster {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* MAIN GAMEPLAY STAGE */
+  .gameplay-main-stage {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.78fr 1.68fr;
+    gap: 1.4vw;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .stage-card {
+    background: var(--cream-card);
+    border: 4px solid var(--brown-border);
+    border-radius: 26px;
+    box-shadow: var(--shadow-soft);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* REXY MASCOT COLUMN */
+  .rexy-card {
+    background: linear-gradient(180deg, rgba(255,253,245,0.95) 0%, rgba(232,245,233,0.95) 100%);
+  }
+
+  .rexy-bubble {
+    width: 100%;
+    background: #ffffff;
+    border: 3px solid #43a047;
+    border-radius: 18px;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+    font-weight: 700;
+    color: #1b5e20;
+    position: relative;
+    z-index: 2;
+  }
+  .rexy-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 12px 10px 0;
+    border-style: solid;
+    border-color: #43a047 transparent transparent;
+  }
+
+  .rexy-artwork-box {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 0;
+    margin-top: 6px;
+  }
+  .rexy-artwork-box img.rexy-main {
+    max-width: 92%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.25));
+  }
+  .rexy-supporting-mini {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+  .rexy-supporting-mini-right {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    opacity: 0.88;
+  }
+
+  /* CENTRAL EGG + FOUR-LINE TAIWANESE HANDWRITING AREA */
+  .center-hatch-card {
+    background: linear-gradient(180deg, rgba(255,254,247,0.97) 0%, rgba(255,248,225,0.97) 100%);
+    border-color: #ef6c00;
+    justify-content: space-between;
+  }
+
+  .stage-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ef6c00;
+    color: #ffffff;
+    font-size: clamp(0.9rem, 1.25vw, 1.15rem);
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+  }
+  .stage-status-pill img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  /* Pre-Hatch Egg Display */
+  .egg-visual-zone {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 0;
+  }
+
+  .egg-container {
+    position: relative;
+    width: clamp(190px, 28vh, 300px);
+    height: clamp(190px, 28vh, 300px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .egg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28));
+    transition: transform 0.2s ease;
+  }
+
+  .egg-shaking .egg-img {
+    animation: eggShakeWiggle 0.65s ease-in-out infinite;
+  }
+  @keyframes eggShakeWiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    15% { transform: rotate(-12deg) scale(1.05) translateX(-5px); }
+    30% { transform: rotate(12deg) scale(1.06) translateX(5px); }
+    45% { transform: rotate(-10deg) scale(1.04) translateX(-4px); }
+    60% { transform: rotate(10deg) scale(1.05) translateX(4px); }
+    75% { transform: rotate(-6deg) scale(1.02); }
+    90% { transform: rotate(6deg) scale(1.02); }
+  }
+
+  .egg-cracking .egg-img {
+    animation: eggCrackPop 0.45s ease-out;
+  }
+  @keyframes eggCrackPop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  .egg-fx-overlay {
+    position: absolute;
+    inset: -14%;
+    width: 128%;
+    height: 128%;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 4;
+  }
+  .egg-fx-overlay.play {
+    animation: hatchFxBurst 0.85s ease-out forwards;
+  }
+  @keyframes hatchFxBurst {
+    0%   { opacity: 0; transform: scale(0.55); }
+    35%  { opacity: 1; transform: scale(1.08); }
+    80%  { opacity: 0.9; transform: scale(1.16); }
+    100% { opacity: 0; transform: scale(1.25); }
+  }
+
+  /* ==================== FOUR-LINE TAIWANESE ENGLISH HANDWRITING GUIDE ====================
+     Line 1 (top): thin solid gray
+     Line 2 (upper-mid): dashed gray
+     Line 3 (lower-mid): thin solid gray
+     Line 4 (bottom / endline): thicker solid black
+  ======================================================================================= */
+  .taiwan-four-line-board {
+    width: 97%;
+    max-width: 920px;
+    background: #ffffff;
+    border: 3px solid #8d6e63;
+    border-radius: 20px;
+    padding: 12px 22px 14px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.06), 0 6px 14px rgba(0,0,0,0.1);
+    position: relative;
+  }
+
+  .four-line-caption {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #5d4037;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ==================== 3. COMPLETION / CELEBRATION SCREEN ==================== */
+  #screen-complete {
+    align-items: center;
+    justify-content: center;
+    padding: 2vh 2vw;
+  }
+
+  .celebration-card {
+    background: var(--cream-card);
+    border: 5px solid #ffb300;
+    border-radius: 32px;
+    padding: 20px 30px;
+    width: min(980px, 94vw);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .celebration-heading {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 700;
+    color: #1b5e20;
+    z-index: 2;
+  }
+
+  .celebration-visuals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    z-index: 2;
+  }
+  .celebration-visuals img {
+    max-height: 26vh;
+    max-width: 36vw;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.25));
+  }
+
+  .celebration-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 2;
+  }
+  .stat-pill {
+    background: #fff8e1;
+    border: 3px solid #ffb300;
+    border-radius: 16px;
+    padding: 8px 20px;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-weight: 700;
+    color: #4e342e;
+  }
+
+  .confetti-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.34;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 34, 18, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 2vh 2vw;
+  }
+  .modal-backdrop.open {
+    display: flex;
+    animation: screenFade 0.2s ease-out;
+  }
+
+  .modal-window {
+    background: var(--cream);
+    border: 5px solid var(--brown-border);
+    border-radius: 26px;
+    width: min(1240px, 96vw);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.5);
+  }
+
+  .modal-top {
+    background: linear-gradient(90deg, #2e7d32, #43a047);
+    color: #ffffff;
+    padding: clamp(7px, 1.1vh, 12px) 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #1b5e20;
+    flex-shrink: 0;
+  }
+  .modal-top-title {
+    font-size: clamp(1.1rem, 1.7vw, 1.65rem);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .modal-top-title img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .modal-content {
+    padding: clamp(8px, 1.3vh, 14px) 18px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.1vh, 12px);
+  }
+
+  /* Zero-scroll responsive Teacher Settings layout */
+  .settings-modal-window {
+    width: min(1320px, 97vw);
+    height: min(94vh, 860px);
+    max-height: 95vh;
+  }
+  .settings-modal-window .modal-content {
+    overflow: hidden;
+    justify-content: space-between;
+  }
+
+  .modal-bottom {
+    background: #f1f8e9;
+    border-top: 3px solid #c5e1a5;
+    padding: clamp(7px, 1vh, 10px) 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .settings-columns {
+    display: grid;
+    grid-template-columns: 1.28fr 1.05fr;
+    gap: clamp(10px, 1.2vw, 16px);
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .settings-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(7px, 1vh, 11px);
+    min-height: 0;
+    justify-content: space-between;
+  }
+
+  .settings-top-controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 1vw, 12px);
+  }
+
+  .settings-box {
+    background: #ffffff;
+    border: 2.5px solid #a5d6a7;
+    border-radius: 18px;
+    padding: clamp(8px, 1.1vh, 12px) clamp(10px, 1.1vw, 14px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .settings-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(0.92rem, 1.25vw, 1.1rem);
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: clamp(5px, 0.8vh, 8px);
+    flex-shrink: 0;
+  }
+  .settings-box-header img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  .alpha-pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 1vw, 12px);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .alpha-panel {
+    background: #f9fbe7;
+    border: 2px solid #dce775;
+    border-radius: 14px;
+    padding: clamp(5px, 0.8vh, 8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .alpha-panel-label {
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(0.78rem, 1vw, 0.9rem);
+    color: #558b2f;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+
+  .tiles-26 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(4px, 0.55vh, 6px);
+    flex: 1;
+    align-content: center;
+  }
+
+  .alpha-tile-btn {
+    font-family: var(--font-main);
+    font-size: clamp(0.82rem, 1.05vw, 1rem);
+    font-weight: 700;
+    height: clamp(36px, 4.9vh, 48px);
+    border-radius: 10px;
+    border: 2px solid #cfd8dc;
+    background: #ffffff;
+    color: #455a64;
+    cursor: pointer;
+    padding: 2px 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.12s ease;
+  }
+  .alpha-tile-btn img.alpha-choice-img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    display: block;
+  }
+  .alpha-tile-btn:hover {
+    transform: scale(1.05);
+    border-color: #81c784;
+  }
+  .alpha-tile-btn.selected {
+    background: linear-gradient(180deg, #e8f5e9, #c8e6c9);
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 2px #43a047, 0 2px 4px rgba(27, 94, 32, 0.25);
+  }
+
+  /* Compact Manual Timer +/- Control */
+  .manual-timer-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 2px 0;
+    flex: 1;
+  }
+  .stepper-btn {
+    font-family: var(--font-btn);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    width: clamp(38px, 4.6vh, 44px);
+    height: clamp(38px, 4.6vh, 44px);
+    border-radius: 12px;
+    border: 2.5px solid #5d4037;
+    background: linear-gradient(180deg, #ffca28, #ffb300);
+    color: #3e2723;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #5d4037;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .stepper-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5d4037;
+  }
+  .timer-readout-pill {
+    font-family: var(--font-main);
+    font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+    font-weight: 700;
+    color: #1b5e20;
+    background: #e8f5e9;
+    border: 2.5px solid #43a047;
+    border-radius: 13px;
+    padding: 5px 12px;
+    min-width: 118px;
+    text-align: center;
+  }
+
+  .unlimited-rounds-box {
+    background: #e3f2fd;
+    border: 2px solid #64b5f6;
+    border-radius: 12px;
+    padding: clamp(6px, 0.9vh, 9px) 12px;
+    font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+    font-weight: 700;
+    color: #0d47a1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Generated Letter Set Preview inside Settings ONLY */
+  .settings-preview-box-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+  .letter-preview-box {
+    background: #fffde7;
+    border: 2px solid #ffd54f;
+    border-radius: 14px;
+    padding: 8px 12px;
+    flex: 1;
+    min-height: 64px;
+    max-height: clamp(92px, 19vh, 185px);
+    overflow-y: auto;
+    font-family: var(--font-main);
+    font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+    line-height: 1.45;
+  }
+  .preview-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0;
+    border-bottom: 1px dashed #ffe082;
+  }
+  .preview-line:last-child { border-bottom: none; }
+  .preview-base-tag {
+    font-weight: 700;
+    color: #e65100;
+    min-width: 28px;
+  }
+  .preview-formats-list {
+    font-weight: 700;
+    color: #1b5e20;
+    word-spacing: 12px;
+  }
+
+  /* Dialog / Time Up / Pause Popups */
+  .dialog-card {
+    background: var(--cream);
+    border: 5px solid var(--brown-border);
+    border-radius: 28px;
+    padding: 24px 30px;
+    max-width: 600px;
+    width: 92vw;
+    text-align: center;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .dialog-card h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+  }
+  .dialog-img {
+    max-width: 240px;
+    max-height: 210px;
+    object-fit: contain;
+    border-radius: 18px;
+  }
+
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    max-height: 54vh;
+    overflow-y: auto;
+  }
+  .history-card {
+    background: #ffffff;
+    border: 3px solid #81c784;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .history-card-round { color: #558b2f; font-size: 0.98rem; }
+  .history-card-val {
+    font-size: 1.75rem;
+    color: #163a1d;
+    background: #f1f8e9;
+    padding: 2px 12px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .gameplay-main-stage {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .settings-columns {
+      grid-template-columns: 1fr;
+    }
+    .menu-rexy-welcome, .menu-egg-hero {
+      width: 110px;
+    }
+  }
+
+  /* ==================== RECTANGULAR LETTER SET DISPLAY FRAME ==================== */
+  .letter-sets-frame-card {
+    width: 97%;
+    max-width: 960px;
+    min-height: clamp(156px, 23vh, 235px);
+    background: linear-gradient(180deg, #fffef8 0%, #f4fbf2 100%);
+    border: 3.5px solid #6d4c41;
+    box-shadow: inset 0 0 0 2px #aed581, 0 6px 14px rgba(0, 0, 0, 0.12);
+    border-radius: 22px;
+    padding: 10px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .letter-frame-header {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #3e2723;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .letter-sets-display-box {
+    flex: 1;
+    width: 100%;
+    min-height: clamp(112px, 16vh, 175px);
+    background: #ffffff;
+    border: 2.5px solid #c5e1a5;
+    border-radius: 16px;
+    padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.8vw, 24px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: clamp(16px, 3.2vw, 44px);
+    overflow: hidden;
+  }
+
+  .waiting-prompt-label {
+    font-family: var(--font-main);
+    font-size: clamp(1.1rem, 1.75vw, 1.55rem);
+    font-weight: 700;
+    color: #5d4037;
+    text-align: center;
+    padding: 6px 12px;
+  }
+
+  .letter-set-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.45vw, 7px);
+    padding: 4px 8px;
+    background: rgba(232, 245, 233, 0.55);
+    border: 2px solid #dcedc8;
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  .letter-set-img {
+    height: clamp(56px, 10.5vh, 118px);
+    width: auto;
+    max-width: clamp(44px, 8.5vw, 104px);
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .letter-sets-display-box.dense-sets {
+    gap: clamp(10px, 1.8vw, 22px);
+    padding: 6px 12px;
+  }
+  .letter-sets-display-box.dense-sets .letter-set-group {
+    gap: 2px;
+    padding: 3px 5px;
+  }
+  .letter-sets-display-box.dense-sets .letter-set-img {
+    height: clamp(44px, 7.6vh, 82px);
+    max-width: clamp(36px, 6.2vw, 74px);
+  }
+
+  /* ==================== EGG REWARD POPUP (+N) ==================== */
+  .egg-reward-popup {
+    position: absolute;
+    top: -14px;
+    right: -36px;
+    z-index: 12;
+    pointer-events: none;
+    background: linear-gradient(180deg, #fffde7 0%, #ffe082 100%);
+    border: 4px solid #ef6c00;
+    border-radius: 999px;
+    padding: 8px 22px;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    color: #1b5e20;
+    text-shadow: 0 2px 0 #ffffff, 0 4px 10px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 10px 24px rgba(239, 108, 0, 0.45), 0 0 0 5px rgba(255, 255, 255, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .egg-reward-popup.show {
+    display: inline-flex;
+    animation: rewardPopCheer 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .egg-reward-popup.jackpot {
+    background: linear-gradient(180deg, #fff9c4 0%, #ffca28 55%, #ff8f00 100%);
+    border-color: #c62828;
+    color: #b71c1c;
+    box-shadow: 0 12px 28px rgba(198, 40, 40, 0.52), 0 0 22px rgba(255, 213, 79, 0.9);
+  }
+  @keyframes rewardPopCheer {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.4) rotate(-8deg); }
+    14%  { opacity: 1; transform: translateY(-8px) scale(1.18) rotate(4deg); }
+    26%  { opacity: 1; transform: translateY(0px) scale(0.96) rotate(-2deg); }
+    38%  { opacity: 1; transform: translateY(-4px) scale(1.04) rotate(0deg); }
+    82%  { opacity: 1; transform: translateY(-6px) scale(1.0); }
+    100% { opacity: 0; transform: translateY(-24px) scale(0.85); }
+  }
+
+  /* ==================== IMPROVEMENT PART 1: POINTS EGG WINDOW (egg1.png - egg10.png) ==================== */
+  .btn-img-points {
+    background-image: url('btn-star.png'), linear-gradient(180deg, #ffca28, #ef6c00);
+  }
+  .points-modal-window {
+    background: var(--cream);
+    border: 5px solid var(--brown-border);
+    border-radius: 28px;
+    width: min(1040px, 95vw);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.5);
+  }
+  /* Side-by-side layout when Time's Up (left) and Dino Egg Points (right) appear together — fits without scrolling */
+  .timeup-points-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 34, 18, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 105;
+    align-items: center;
+    justify-content: center;
+    padding: 1.4vh 1.4vw;
+  }
+  .timeup-points-backdrop.open {
+    display: flex;
+    animation: screenFade 0.2s ease-out;
+  }
+  .timeup-points-split {
+    width: min(1460px, 97vw);
+    height: min(94vh, 780px);
+    max-height: 95vh;
+    display: grid;
+    grid-template-columns: 0.86fr 1.28fr;
+    gap: clamp(10px, 1.3vw, 18px);
+    align-items: stretch;
+  }
+  .timeup-points-split .dialog-card {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 95vh;
+    justify-content: space-between;
+    padding: clamp(10px, 1.5vh, 18px) clamp(14px, 1.6vw, 22px);
+    gap: clamp(6px, 1vh, 12px);
+    overflow: hidden;
+  }
+  .timeup-points-split .dialog-card .dialog-img {
+    max-height: clamp(82px, 15vh, 130px);
+  }
+  .timeup-revealed-pictures-box {
+    width: 100%;
+    min-height: clamp(64px, 10vh, 96px);
+    background: #ffffff;
+    border: 2.5px solid #ffb300;
+    border-radius: 16px;
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.5vw, 18px);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  .timeup-set-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 6px;
+    background: rgba(232, 245, 233, 0.65);
+    border: 2px solid #c5e1a5;
+    border-radius: 12px;
+  }
+  .timeup-letter-img {
+    height: clamp(40px, 6.8vh, 66px);
+    width: auto;
+    max-width: clamp(32px, 5.5vw, 56px);
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .timeup-points-split .points-modal-window {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .timeup-points-split .points-modal-window .modal-content {
+    overflow: hidden;
+    padding: clamp(6px, 1vh, 11px) 14px;
+    gap: clamp(5px, 0.8vh, 9px);
+    justify-content: space-between;
+  }
+  .timeup-points-split .ten-eggs-grid {
+    flex: 1;
+    min-height: 0;
+    gap: clamp(6px, 0.9vh, 10px);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .timeup-points-split .choice-egg-card {
+    padding: clamp(4px, 0.7vh, 8px) 6px;
+    gap: clamp(2px, 0.4vh, 5px);
+    min-height: 0;
+    justify-content: center;
+  }
+  .timeup-points-split .choice-egg-card img {
+    width: clamp(38px, 6.2vh, 62px);
+    height: clamp(38px, 6.2vh, 62px);
+  }
+  .timeup-points-split .choice-egg-label {
+    font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+  }
+  .timeup-points-split .choice-egg-score {
+    font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+    min-height: clamp(22px, 3vh, 28px);
+    padding: 1px 10px;
+  }
+  @media (max-width: 980px) {
+    .timeup-points-split {
+      grid-template-columns: 1fr;
+      height: auto;
+      max-height: 95vh;
+    }
+  }
+  .points-range-bar {
+    background: #fff8e1;
+    border: 2.5px solid #ffb300;
+    border-radius: 14px;
+    padding: clamp(5px, 0.8vh, 9px) 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .range-stepper-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .range-num-input {
+    font-family: var(--font-main);
+    font-size: 1.25rem;
+    font-weight: 700;
+    width: 84px;
+    padding: 6px 8px;
+    text-align: center;
+    border-radius: 12px;
+    border: 2.5px solid #6d4c41;
+    background: #ffffff;
+    color: #1b5e20;
+  }
+  .mini-stepper-btn {
+    font-family: var(--font-btn);
+    font-size: 1.45rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2.5px solid #5d4037;
+    background: linear-gradient(180deg, #ffca28, #ffb300);
+    color: #3e2723;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .ten-eggs-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .choice-egg-card {
+    background: #ffffff;
+    border: 3px solid #a5d6a7;
+    border-radius: 16px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    position: relative;
+  }
+  .choice-egg-card:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    border-color: #ef6c00;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+  }
+  .choice-egg-card.picked {
+    background: #fffde7;
+    border-color: #ffb300;
+    box-shadow: 0 0 0 3px rgba(255,179,0,0.35);
+  }
+  .choice-egg-card img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+  }
+  .choice-egg-label {
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #4e342e;
+  }
+  .choice-egg-score {
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1b5e20;
+    background: #e8f5e9;
+    border: 2px solid #66bb6a;
+    border-radius: 10px;
+    padding: 2px 10px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 760px) {
+    .ten-eggs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Background Music (dino.mp3 ONLY; starts after START GAME) -->
+<audio id="bg-music" src="dino.mp3" loop preload="none"></audio>
+
+<div id="app">
+
+  <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-top-controls">
+      <button id="btn-music-menu" class="music-toggle-btn off" type="button">
+        <span>🎵 MUSIC: OFF</span>
+      </button>
+    </div>
+
+    <div class="menu-hero-stack">
+      <!-- Official Logo Image (contains title, tagline, and CTTO artwork) -->
+      <div class="menu-logo-container">
+        <img id="menu-logo-img" src="dino-alphabet-logo.png" alt="Dino Alphabet Adventure" />
+        <div id="menu-logo-missing" class="logo-missing-box">
+          Missing dino-alphabet-logo.png in the DINO ALPHABET ADVENTURE folder.
+        </div>
+      </div>
+
+      <div class="menu-cta-row">
+        <button id="btn-menu-start" class="game-btn btn-img-start" type="button">START GAME</button>
+        <button id="btn-menu-settings" class="game-btn btn-img-settings" type="button">SETTINGS</button>
+      </div>
+    </div>
+
+    <img class="menu-character menu-ptera-sky" src="ptera.png" alt="" onerror="this.style.display='none'" />
+    <img class="menu-character menu-rexy-welcome" src="rexy-idle.png" alt="Rexy" onerror="this.style.display='none'" />
+    <img class="menu-character menu-tricky-side" src="tricky.png" alt="" onerror="this.style.display='none'" />
+    <img class="menu-character menu-egg-hero" src="dino-egg.png" alt="Dino Egg" onerror="this.style.display='none'" />
+  </section>
+
+  <!-- ==================== 2. GAMEPLAY SCREEN (ALL MAIN BUTTONS IN HEADER) ==================== -->
+  <section id="screen-game" class="screen">
+    <header class="game-top-header">
+      <!-- Top Row of Header: Small Logo + Round + Timer + Music -->
+      <div class="header-row">
+        <div class="header-brand-logo">
+          <img src="dino-alphabet-logo.png" alt="Dino Alphabet Adventure" onerror="this.style.display='none'" />
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-badge">
+            <img src="icon-round.png" alt="" onerror="this.style.display='none'" />
+            <div>
+              <div class="hud-meta-label">UNLIMITED ROUNDS</div>
+              <div id="hud-round" class="hud-meta-val">ROUND 1</div>
+            </div>
+          </div>
+
+          <div id="hud-timer-badge" class="hud-badge">
+            <img src="icon-timer.png" alt="" onerror="this.style.display='none'" />
+            <div>
+              <div class="hud-meta-label">TIMER</div>
+              <div id="hud-timer" class="hud-meta-val">30s</div>
+            </div>
+          </div>
+
+          <div class="hud-badge" style="background:#e8f5e9; border-color:#43a047;">
+            <img src="icon-star.png" alt="" onerror="this.style.display='none'" />
+            <div>
+              <div class="hud-meta-label">POINTS</div>
+              <div id="hud-points" class="hud-meta-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-music-game" class="music-toggle-btn off" type="button">
+          <span>🎵 MUSIC: OFF</span>
+        </button>
+      </div>
+
+      <!-- Second Row of Header: All Main Gameplay Buttons -->
+      <div class="header-buttons-row">
+        <div class="header-btn-cluster">
+          <button id="btn-hatch-egg" class="game-btn btn-img-hatch" type="button">HATCH EGG!</button>
+          <button id="btn-next-round" class="game-btn btn-img-start" type="button" disabled>NEXT ROUND</button>
+          <button id="btn-pause-resume" class="game-btn btn-img-pause" type="button">PAUSE</button>
+          <button id="btn-teacher-check" class="game-btn btn-img-teacher-check" type="button">TEACHER CHECK</button>
+        </div>
+
+        <div class="header-btn-cluster">
+          <button id="btn-points-eggs" class="game-btn btn-img-points" type="button">POINTS EGGS</button>
+          <button id="btn-review-answers" class="game-btn btn-img-review" type="button">REVIEW ANSWERS</button>
+          <button id="btn-game-settings" class="game-btn btn-img-settings" type="button">SETTINGS</button>
+          <button id="btn-reset-game" class="game-btn btn-img-reset" type="button">RESET</button>
+          <button id="btn-celebrate-finish" class="game-btn btn-img-play-again" type="button">FINISH LESSON</button>
+          <button id="btn-back-menu" class="game-btn btn-img-back" type="button">BACK TO MAIN MENU</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Central Area: Rexy + Egg + Four-Line Taiwanese Handwriting Guide -->
+    <main class="gameplay-main-stage">
+      <!-- Left: Rexy Mascot -->
+      <div class="stage-card rexy-card">
+        <div id="rexy-speech" class="rexy-bubble">Waiting to hatch the Dino Egg!</div>
+        <div class="rexy-artwork-box">
+          <img id="rexy-pose-img" class="rexy-main" src="rexy-thinking.png" alt="Rexy" onerror="this.style.display='none'" />
+          <img class="rexy-supporting-mini" src="dino.png" alt="" onerror="this.style.display='none'" />
+          <img class="rexy-supporting-mini-right" src="rocky.png" alt="" onerror="this.style.display='none'" />
+        </div>
+      </div>
+
+      <!-- Right / Main Focus: Dinosaur Egg & Four-Line Handwriting Display -->
+      <div class="stage-card center-hatch-card">
+        <div class="stage-status-pill">
+          <img src="icon-egg.png" alt="" onerror="this.style.display='none'" />
+          <span id="hatch-status-text">CLICK HATCH EGG! TO REVEAL LETTERS</span>
+        </div>
+
+        <!-- Dinosaur Egg Visual Zone -->
+        <div id="egg-visual-zone" class="egg-visual-zone">
+          <div id="egg-box" class="egg-container" style="cursor:pointer;" title="Click Egg or HATCH EGG! to hatch and earn points">
+            <img id="egg-image" class="egg-img" src="dino-egg.png" alt="Dinosaur Egg" onerror="this.style.display='none'" />
+            <img id="fx-crack" class="egg-fx-overlay" src="egg-crack-effect.png" alt="" onerror="this.style.display='none'" />
+            <img id="fx-dust" class="egg-fx-overlay" src="egg-hatch-dust.png" alt="" onerror="this.style.display='none'" />
+            <img id="fx-sparkle" class="egg-fx-overlay" src="egg-hatch-sparkle.png" alt="" onerror="this.style.display='none'" />
+            <img id="fx-hatch-burst" class="egg-fx-overlay" src="effect-dino-egg-hatch.png" alt="" onerror="this.style.display='none'" />
+            <div id="egg-reward-popup" class="egg-reward-popup" aria-live="polite">+1</div>
+          </div>
+        </div>
+
+        <!-- Rectangular Letter Set Display Frame -->
+        <div class="letter-sets-frame-card">
+          <div class="letter-frame-header">
+            <span>
+              <img src="icon-alphabet.png" alt="" style="width:18px; height:18px; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />
+              LETTER SET FRAME
+            </span>
+            <span id="active-pool-count">Range: 1–5 sets | 3 base letters</span>
+          </div>
+
+          <div id="letter-sets-display-box" class="letter-sets-display-box">
+            <span id="waiting-prompt" class="waiting-prompt-label">Hatch the egg to see the letters!</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 3. COMPLETION / CELEBRATION SCREEN ==================== -->
+  <section id="screen-complete" class="screen">
+    <div class="celebration-card">
+      <img class="confetti-layer" src="effect-confetti.png" alt="" onerror="this.style.display='none'" />
+      <img class="confetti-layer" src="effect-celebration-burst.png" alt="" onerror="this.style.display='none'" />
+
+      <h1 class="celebration-heading">AMAZING WORK, LITTLE DINOSAURS!</h1>
+
+      <div class="celebration-visuals">
+        <img src="rexy-celebrating.png" alt="Rexy Celebrating" onerror="this.style.display='none'" />
+        <img src="time-up-celebration.png" alt="Celebration" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="celebration-stats">
+        <div class="stat-pill">
+          <img src="icon-trophy.png" alt="" style="width:22px; height:22px; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />
+          Total Rounds Completed: <span id="stats-rounds">0</span>
+        </div>
+        <div class="stat-pill">
+          <img src="icon-star.png" alt="" style="width:22px; height:22px; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'" />
+          Total Letter Sets Revealed: <span id="stats-revealed">0</span>
+        </div>
+      </div>
+
+      <div class="header-btn-cluster" style="gap:12px; z-index:2;">
+        <button id="btn-complete-review" class="game-btn btn-img-review" type="button">REVIEW ANSWERS</button>
+        <button id="btn-complete-play-again" class="game-btn btn-img-play-again" type="button">PLAY AGAIN</button>
+        <button id="btn-complete-main-menu" class="game-btn btn-img-back" type="button">BACK TO MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== MODAL: TEACHER SETTINGS ==================== -->
+<div id="modal-settings" class="modal-backdrop">
+  <div class="modal-window settings-modal-window">
+    <div class="modal-top">
+      <div class="modal-top-title">
+        <img src="icon-alphabet.png" alt="" onerror="this.style.display='none'" />
+        <span>TEACHER SETTINGS</span>
+      </div>
+      <div id="settings-count-label" style="font-weight:700;">3 Base Letters (15 Targets)</div>
+    </div>
+
+    <div class="modal-content">
+      <div class="settings-columns">
+        <!-- LEFT COLUMN: A. SELECT ALPHABET (UPPERCASE A-Z & LOWERCASE a-z) -->
+        <div class="settings-box">
+          <div class="settings-box-header">
+            <span style="display:flex; align-items:center; gap:6px;">
+              <img src="icon-alphabet.png" alt="" onerror="this.style.display='none'" />
+              A. SELECT ALPHABET
+            </span>
+            <span style="display:flex; gap:6px;">
+              <button id="btn-select-all" class="game-btn btn-img-start" type="button" style="min-height:30px; padding:0.25em 0.65em; font-size:0.86rem;">SELECT ALL</button>
+              <button id="btn-clear-all" class="game-btn btn-img-reset" type="button" style="min-height:30px; padding:0.25em 0.65em; font-size:0.86rem;">CLEAR ALL</button>
+            </span>
+          </div>
+
+          <div class="alpha-pair-grid">
+            <div class="alpha-panel">
+              <div class="alpha-panel-label">UPPERCASE A–Z</div>
+              <div id="grid-upper" class="tiles-26"></div>
+            </div>
+            <div class="alpha-panel">
+              <div class="alpha-panel-label">LOWERCASE a–z</div>
+              <div id="grid-lower" class="tiles-26"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: B. TIMER + D. POINTS RANGE (TOP ROW), C. ROUNDS, PREVIEW -->
+        <div class="settings-right-stack">
+          <div class="settings-top-controls-row">
+            <!-- B. COMPACT TIMER SETTINGS -->
+            <div class="settings-box">
+              <div class="settings-box-header">
+                <span style="display:flex; align-items:center; gap:6px;">
+                  <img src="icon-timer.png" alt="" onerror="this.style.display='none'" />
+                  B. TIMER
+                </span>
+              </div>
+              <div class="manual-timer-stepper">
+                <button id="btn-timer-minus" class="stepper-btn" type="button" aria-label="Decrease Timer">−</button>
+                <div id="settings-timer-display" class="timer-readout-pill">30s</div>
+                <button id="btn-timer-plus" class="stepper-btn" type="button" aria-label="Increase Timer">+</button>
+              </div>
+            </div>
+
+            <!-- D. POINTS RANGE SETTINGS -->
+            <div class="settings-box">
+              <div class="settings-box-header">
+                <span style="display:flex; align-items:center; gap:6px;">
+                  <img src="icon-star.png" alt="" onerror="this.style.display='none'" />
+                  D. POINTS RANGE
+                </span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; justify-content:center; flex:1;">
+                <div class="range-stepper-group" style="justify-content:space-between;">
+                  <span style="font-weight:700; color:#1b5e20; font-size:0.88rem;">MIN:</span>
+                  <div style="display:flex; align-items:center; gap:5px;">
+                    <button id="btn-settings-min-pts-minus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">−</button>
+                    <input id="input-settings-min-pts" class="range-num-input" type="number" value="1" style="width:62px; padding:3px 4px; font-size:1.05rem;" />
+                    <button id="btn-settings-min-pts-plus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">+</button>
+                  </div>
+                </div>
+                <div class="range-stepper-group" style="justify-content:space-between;">
+                  <span style="font-weight:700; color:#1b5e20; font-size:0.88rem;">MAX:</span>
+                  <div style="display:flex; align-items:center; gap:5px;">
+                    <button id="btn-settings-max-pts-minus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">−</button>
+                    <input id="input-settings-max-pts" class="range-num-input" type="number" value="10" style="width:62px; padding:3px 4px; font-size:1.05rem;" />
+                    <button id="btn-settings-max-pts-plus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. ROUND & LETTER SET RANGE SETTINGS -->
+          <div class="settings-box">
+            <div class="settings-box-header" style="margin-bottom:4px;">
+              <span style="display:flex; align-items:center; gap:6px;">
+                <img src="icon-round.png" alt="" onerror="this.style.display='none'" />
+                C. LETTER SET RANGE (PER ROUND)
+              </span>
+              <span style="font-size:0.82rem; color:#558b2f;">Unlimited Rounds</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:2px;">
+              <div class="range-stepper-group">
+                <span style="font-weight:700; color:#1b5e20; font-size:0.88rem;">MIN SETS:</span>
+                <button id="btn-settings-min-sets-minus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">−</button>
+                <input id="input-settings-min-sets" class="range-num-input" type="number" min="1" value="1" style="width:58px; padding:3px 4px; font-size:1.05rem;" />
+                <button id="btn-settings-min-sets-plus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">+</button>
+              </div>
+              <div class="range-stepper-group">
+                <span style="font-weight:700; color:#1b5e20; font-size:0.88rem;">MAX SETS:</span>
+                <button id="btn-settings-max-sets-minus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">−</button>
+                <input id="input-settings-max-sets" class="range-num-input" type="number" min="1" value="5" style="width:58px; padding:3px 4px; font-size:1.05rem;" />
+                <button id="btn-settings-max-sets-plus" class="mini-stepper-btn" type="button" style="width:32px; height:32px;">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GENERATED LETTER SET PREVIEW -->
+          <div class="settings-box settings-preview-box-wrap">
+            <div class="settings-box-header">
+              <span style="display:flex; align-items:center; gap:6px;">
+                <img src="icon-egg.png" alt="" onerror="this.style.display='none'" />
+                GENERATED LETTER SET PREVIEW
+              </span>
+            </div>
+            <div id="settings-letter-preview" class="letter-preview-box"></div>
+          </div>
+
+          <div id="settings-validation-msg" style="display:none; color:#c62828; font-weight:700; font-size:0.95rem;">
+            Please select at least one alphabet letter before saving!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-bottom">
+      <button id="btn-settings-back" class="game-btn btn-img-back" type="button">BACK</button>
+      <button id="btn-save-settings" class="game-btn btn-img-start" type="button">SAVE SETTINGS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ANSWER HISTORY ==================== -->
+<div id="modal-history" class="modal-backdrop">
+  <div class="modal-window" style="max-width:860px;">
+    <div class="modal-top">
+      <div class="modal-top-title">
+        <img src="icon-paper.png" alt="" onerror="this.style.display='none'" />
+        <span>ANSWER HISTORY</span>
+      </div>
+      <div id="history-total-badge" style="font-weight:700;">0 Revealed</div>
+    </div>
+
+    <div class="modal-content">
+      <div id="history-empty" style="text-align:center; padding:26px; font-size:1.25rem; font-weight:700; color:#607d8b;">
+        No letter sets revealed yet! Click HATCH EGG! during gameplay.
+      </div>
+      <div id="history-list" class="history-grid"></div>
+    </div>
+
+    <div class="modal-bottom">
+      <button id="btn-clear-history" class="game-btn btn-img-clear" type="button">CLEAR HISTORY</button>
+      <button id="btn-close-history" class="game-btn btn-img-back" type="button">BACK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: TIME'S UP (LEFT) + DINO EGG POINTS (RIGHT) ==================== -->
+<div id="modal-timeup" class="timeup-points-backdrop">
+  <div class="timeup-points-split">
+    <!-- LEFT SIDE: TIME'S UP WINDOW -->
+    <div id="timeup-left-panel" class="dialog-card" style="border-color:#d32f2f;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+        <img src="effect-timeup.png" alt="" style="width:58px; height:58px; object-fit:contain;" onerror="this.style.display='none'" />
+        <h2 style="color:#c62828;">TIME'S UP!</h2>
+        <img src="time-up-celebration.png" alt="" style="width:58px; height:58px; object-fit:contain;" onerror="this.style.display='none'" />
+      </div>
+      <p style="margin:0; font-size:1.1rem; font-weight:700; color:#37474f;">
+        Time is up! Students stop writing and teacher checks their papers.
+      </p>
+      <img class="dialog-img" style="max-height:165px;" src="rexy-timeup.png" alt="Rexy Time's Up" onerror="this.style.display='none'" />
+      <div class="stat-pill">
+        Revealed Target: <span id="timeup-target-text" style="color:#d84315; font-size:1.45rem;">—</span>
+      </div>
+      <div id="timeup-revealed-pictures" class="timeup-revealed-pictures-box" aria-label="Revealed Letter Picture Set"></div>
+      <div class="header-btn-cluster" style="gap:10px; justify-content:center;">
+        <button id="btn-timeup-check" class="game-btn btn-img-teacher-check" type="button">TEACHER CHECK</button>
+        <button id="btn-timeup-next-round" class="game-btn btn-img-start" type="button">NEXT ROUND</button>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: DINO EGGS POINTS WINDOW (egg1.png - egg10.png) -->
+    <div id="modal-points" class="points-modal-window">
+      <div class="modal-top">
+        <div class="modal-top-title">
+          <img src="icon-star.png" alt="" onerror="this.style.display='none'" />
+          <span>DINO EGG POINTS</span>
+        </div>
+        <div id="points-session-total" style="font-weight:700; font-size:1.15rem;">Session Points: 0 pts</div>
+      </div>
+
+      <div class="modal-content" style="padding:12px 16px; gap:10px;">
+        <div class="points-range-bar" style="padding:8px 14px;">
+          <div style="font-weight:700; color:#1b5e20; font-size:1.05rem;">
+            Active Point Range: <span id="points-active-range-label" style="color:#e65100;">1 to 10 pts</span>
+          </div>
+          <button id="btn-reset-eggs-board" class="game-btn btn-img-reset" type="button">NEW EGGS</button>
+        </div>
+
+        <div id="points-last-pick" style="text-align:center; font-weight:700; font-size:1.1rem; color:#e65100;">
+          Tap any Dino Egg (Egg 1 – Egg 10) to reveal random points!
+        </div>
+
+        <div id="ten-eggs-grid" class="ten-eggs-grid"></div>
+      </div>
+
+      <div class="modal-bottom" style="padding:8px 16px;">
+        <button id="btn-reset-session-pts" class="game-btn btn-img-clear" type="button">RESET POINTS</button>
+        <button id="btn-close-points" class="game-btn btn-img-back" type="button">CLOSE WINDOW</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PAUSE ==================== -->
+<div id="modal-pause" class="modal-backdrop">
+  <div class="dialog-card" style="border-color:#f57f17;">
+    <img class="dialog-img" src="rexy-thinking.png" alt="Rexy Paused" onerror="this.style.display='none'" />
+    <h2 style="color:#e65100;">GAME PAUSED</h2>
+    <p style="margin:0; font-size:1.15rem; font-weight:700; color:#455a64;">
+      Timer and background music are paused.
+    </p>
+    <button id="btn-modal-resume" class="game-btn btn-img-resume" type="button">RESUME</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CONFIRM / TEACHER CHECK DIALOG ==================== -->
+<div id="modal-confirm" class="modal-backdrop">
+  <div class="dialog-card">
+    <img id="confirm-icon" src="icon-question.png" alt="" style="width:66px; height:66px; object-fit:contain;" onerror="this.style.display='none'" />
+    <h2 id="confirm-title" style="color:#1b5e20;">CONFIRM</h2>
+    <p id="confirm-message" style="margin:0; font-size:1.2rem; font-weight:700; color:#37474f; line-height:1.4;"></p>
+    <div class="header-btn-cluster" style="gap:12px;">
+      <button id="btn-confirm-yes" class="game-btn btn-img-start" type="button">CONFIRM</button>
+      <button id="btn-confirm-no" class="game-btn btn-img-back" type="button">BACK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  function letterImagePath(ch) {
+    if (!ch || ch.length !== 1) return "";
+    if (ch >= "A" && ch <= "Z") {
+      return `letters/${ch} 大寫.jpg`;
+    }
+    if (ch >= "a" && ch <= "z") {
+      return `letters/${ch} 小寫.jpg`;
+    }
+    return "";
+  }
+
+  const state = {
+    selectedLetters: new Set(["A", "B", "C"]),
+    draftLetters: new Set(["A", "B", "C"]),
+    timerSeconds: 30,
+    draftTimerSeconds: 30,
+    minLetterSets: 1,
+    maxLetterSets: 5,
+    draftMinLetterSets: 1,
+    draftMaxLetterSets: 5,
+
+    targetPool: [],
+
+    // Phases: MENU | WAITING_HATCH | HATCHING | WRITING | PAUSED | TIMEUP | COMPLETE
+    phase: "MENU",
+    phaseBeforePause: null,
+    currentRound: 1,
+    timeLeft: 30,
+    currentTarget: null,
+    history: [], // { round, target }
+
+    timerId: null,
+    hatchTimeouts: [],
+    actionToken: 0, // Incremented on reset/menu/back to cancel stale async steps
+
+    musicOn: false,
+    musicLoadFailed: false
+  };
+
+  const dom = {
+    screens: {
+      menu: document.getElementById("screen-menu"),
+      game: document.getElementById("screen-game"),
+      complete: document.getElementById("screen-complete")
+    },
+    bgMusic: document.getElementById("bg-music"),
+    btnMusicMenu: document.getElementById("btn-music-menu"),
+    btnMusicGame: document.getElementById("btn-music-game"),
+
+    menuLogoImg: document.getElementById("menu-logo-img"),
+    menuLogoMissing: document.getElementById("menu-logo-missing"),
+
+    hudRound: document.getElementById("hud-round"),
+    hudTimerBadge: document.getElementById("hud-timer-badge"),
+    hudTimer: document.getElementById("hud-timer"),
+
+    btnHatchEgg: document.getElementById("btn-hatch-egg"),
+    btnNextRound: document.getElementById("btn-next-round"),
+    btnPauseResume: document.getElementById("btn-pause-resume"),
+    btnTeacherCheck: document.getElementById("btn-teacher-check"),
+    btnReviewAnswers: document.getElementById("btn-review-answers"),
+    btnGameSettings: document.getElementById("btn-game-settings"),
+    btnResetGame: document.getElementById("btn-reset-game"),
+    btnCelebrateFinish: document.getElementById("btn-celebrate-finish"),
+    btnBackMenu: document.getElementById("btn-back-menu"),
+
+    rexySpeech: document.getElementById("rexy-speech"),
+    rexyPoseImg: document.getElementById("rexy-pose-img"),
+    hatchStatusText: document.getElementById("hatch-status-text"),
+
+    eggBox: document.getElementById("egg-box"),
+    eggImage: document.getElementById("egg-image"),
+    fxCrack: document.getElementById("fx-crack"),
+    fxDust: document.getElementById("fx-dust"),
+    fxSparkle: document.getElementById("fx-sparkle"),
+    fxHatchBurst: document.getElementById("fx-hatch-burst"),
+
+    activePoolCount: document.getElementById("active-pool-count"),
+    letterSetsDisplayBox: document.getElementById("letter-sets-display-box"),
+    waitingPrompt: document.getElementById("waiting-prompt"),
+
+    statsRounds: document.getElementById("stats-rounds"),
+    statsRevealed: document.getElementById("stats-revealed"),
+
+    modalSettings: document.getElementById("modal-settings"),
+    gridUpper: document.getElementById("grid-upper"),
+    gridLower: document.getElementById("grid-lower"),
+    settingsCountLabel: document.getElementById("settings-count-label"),
+    settingsTimerDisplay: document.getElementById("settings-timer-display"),
+    settingsLetterPreview: document.getElementById("settings-letter-preview"),
+    settingsValidationMsg: document.getElementById("settings-validation-msg"),
+    inputMinSets: document.getElementById("input-settings-min-sets"),
+    inputMaxSets: document.getElementById("input-settings-max-sets"),
+
+    modalHistory: document.getElementById("modal-history"),
+    historyList: document.getElementById("history-list"),
+    historyEmpty: document.getElementById("history-empty"),
+    historyTotalBadge: document.getElementById("history-total-badge"),
+
+    modalTimeup: document.getElementById("modal-timeup"),
+    timeupTargetText: document.getElementById("timeup-target-text"),
+    btnTimeupNextRound: document.getElementById("btn-timeup-next-round"),
+
+    modalPause: document.getElementById("modal-pause"),
+
+    modalConfirm: document.getElementById("modal-confirm"),
+    confirmIcon: document.getElementById("confirm-icon"),
+    confirmTitle: document.getElementById("confirm-title"),
+    confirmMessage: document.getElementById("confirm-message"),
+    btnConfirmYes: document.getElementById("btn-confirm-yes"),
+    btnConfirmNo: document.getElementById("btn-confirm-no")
+  };
+
+  dom.menuLogoImg.addEventListener("error", () => {
+    dom.menuLogoImg.style.display = "none";
+    dom.menuLogoMissing.style.display = "block";
+  });
+
+  dom.bgMusic.addEventListener("error", () => {
+    state.musicLoadFailed = true;
+  });
+
+  // ==================== FIVE-FORMAT TARGET GENERATOR & RANDOM ROUND SETS ====================
+  function fiveFormatsFor(baseLetter) {
+    const u = baseLetter.toUpperCase();
+    const l = baseLetter.toLowerCase();
+    return [u, l, u + l, u + u, l + l];
+  }
+
+  function rebuildTargetPool() {
+    const ordered = ALPHABET.filter(ch => state.selectedLetters.has(ch));
+    const pool = [];
+    for (const ch of ordered) {
+      pool.push(...fiveFormatsFor(ch));
+    }
+    state.targetPool = pool;
+    dom.activePoolCount.textContent = `Range: ${state.minLetterSets}–${state.maxLetterSets} sets | ${ordered.length} letter${ordered.length === 1 ? "" : "s"}`;
+  }
+
+  function generateRoundLetterSets() {
+    const minS = Math.max(1, parseInt(state.minLetterSets, 10) || 1);
+    const maxS = Math.max(minS, parseInt(state.maxLetterSets, 10) || minS);
+    const numSets = minS + Math.floor(Math.random() * (maxS - minS + 1));
+
+    const selectedBaseList = ALPHABET.filter(ch => state.selectedLetters.has(ch));
+    if (!selectedBaseList.length) return "";
+
+    const generatedSets = [];
+    for (let i = 0; i < numSets; i++) {
+      const baseCh = selectedBaseList[Math.floor(Math.random() * selectedBaseList.length)];
+      const formats = fiveFormatsFor(baseCh);
+      const chosenPattern = formats[Math.floor(Math.random() * formats.length)];
+      generatedSets.push(chosenPattern);
+    }
+    return generatedSets.join("   ");
+  }
+
+  // ==================== AUDIO & SCREEN HELPERS ====================
+  function syncMusic() {
+    dom.bgMusic.volume = 0.20; // Background music set to 20% volume
+    const txt = state.musicOn ? "🎵 MUSIC: ON" : "🎵 MUSIC: OFF";
+    [dom.btnMusicMenu, dom.btnMusicGame].forEach(b => {
+      b.querySelector("span").textContent = txt;
+      b.classList.toggle("off", !state.musicOn);
+    });
+
+    if (state.musicLoadFailed) return;
+
+    const activeInGame = (
+      state.phase === "WAITING_HATCH" ||
+      state.phase === "HATCHING" ||
+      state.phase === "WRITING" ||
+      state.phase === "TIMEUP"
+    );
+
+    if (state.musicOn && activeInGame) {
+      const p = dom.bgMusic.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } else {
+      dom.bgMusic.pause();
+    }
+  }
+
+  function toggleMusic() {
+    state.musicOn = !state.musicOn;
+    syncMusic();
+  }
+
+  function switchScreen(name) {
+    Object.values(dom.screens).forEach(s => s.classList.remove("active"));
+    dom.screens[name].classList.add("active");
+  }
+
+  function clearPendingWork() {
+    state.actionToken += 1;
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    while (state.hatchTimeouts.length > 0) {
+      clearTimeout(state.hatchTimeouts.pop());
+    }
+    dom.eggBox.classList.remove("egg-shaking", "egg-cracking");
+  }
+
+  function setRexy(pose, speech) {
+    const map = {
+      idle: "rexy-idle.png",
+      thinking: "rexy-thinking.png",
+      pointing: "rexy-pointing.png",
+      celebrating: "rexy-celebrating.png",
+      timeup: "rexy-timeup.png"
+    };
+    dom.rexyPoseImg.src = map[pose] || "rexy-idle.png";
+    if (speech) dom.rexySpeech.textContent = speech;
+  }
+
+  function playEffect(el) {
+    if (!el) return;
+    el.classList.remove("play");
+    void el.offsetWidth;
+    el.classList.add("play");
+  }
+
+  // ==================== RECTANGULAR LETTER SET FRAME RENDERING (JPG IMAGES ONLY) ====================
+  function renderLetterSetsFrame(targetStr) {
+    dom.letterSetsDisplayBox.innerHTML = "";
+    dom.letterSetsDisplayBox.classList.remove("dense-sets");
+
+    if (!targetStr) {
+      const span = document.createElement("span");
+      span.className = "waiting-prompt-label";
+      span.textContent = "Hatch the egg to see the letters!";
+      dom.letterSetsDisplayBox.appendChild(span);
+      return;
+    }
+
+    const sets = targetStr.trim().split(/\s+/).filter(Boolean);
+    if (sets.length >= 6) {
+      dom.letterSetsDisplayBox.classList.add("dense-sets");
+    }
+
+    sets.forEach((pattern) => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "letter-set-group";
+
+      for (const ch of pattern) {
+        const src = letterImagePath(ch);
+        if (!src) continue;
+        const img = document.createElement("img");
+        img.className = "letter-set-img";
+        img.src = src;
+        img.alt = ch;
+        groupEl.appendChild(img);
+      }
+
+      dom.letterSetsDisplayBox.appendChild(groupEl);
+    });
+  }
+
+  function updateHUD() {
+    dom.hudRound.textContent = `ROUND ${state.currentRound}`;
+    const sec = Math.max(0, Math.ceil(state.timeLeft));
+    dom.hudTimer.textContent = `${sec}s`;
+    dom.hudTimerBadge.classList.toggle("low-time", state.phase === "WRITING" && sec <= 5 && sec > 0);
+  }
+
+  function updateHeaderControls() {
+    const p = state.phase;
+    dom.btnHatchEgg.disabled = (p !== "WAITING_HATCH");
+    dom.btnNextRound.disabled = !(p === "WRITING" || p === "TIMEUP");
+    dom.btnPauseResume.disabled = !(p === "WAITING_HATCH" || p === "WRITING" || p === "PAUSED");
+    dom.btnPauseResume.textContent = (p === "PAUSED") ? "RESUME" : "PAUSE";
+    dom.btnPauseResume.className = `game-btn ${p === "PAUSED" ? "btn-img-resume" : "btn-img-pause"}`;
+  }
+
+  // ==================== TIMER & HATCH SEQUENCE ====================
+  function startWritingTimer() {
+    if (state.timerId !== null) clearInterval(state.timerId);
+    state.phase = "WRITING";
+    updateHeaderControls();
+    updateHUD();
+
+    const token = state.actionToken;
+    state.timerId = setInterval(() => {
+      if (token !== state.actionToken || state.phase !== "WRITING") return;
+      state.timeLeft -= 1;
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        updateHUD();
+        triggerTimeUp();
+      } else {
+        updateHUD();
+      }
+    }, 1000);
+  }
+
+  function hatchEgg() {
+    if (state.phase !== "WAITING_HATCH") return;
+    if (!state.targetPool.length) return;
+
+    clearPendingWork();
+    const token = state.actionToken;
+    state.phase = "HATCHING";
+    updateHeaderControls();
+
+    // Step 1: Egg shakes & wiggles, Rexy thinks
+    dom.eggImage.src = "dino-egg.png";
+    dom.eggBox.classList.add("egg-shaking");
+    setRexy("thinking", "Shake, wiggle... the egg is hatching!");
+    dom.hatchStatusText.textContent = "DINO EGG SHAKING...";
+
+    // Step 2 & 3: Show cracked egg + crack effect
+    const t1 = setTimeout(() => {
+      if (token !== state.actionToken || state.phase !== "HATCHING") return;
+      dom.eggBox.classList.remove("egg-shaking");
+      dom.eggBox.classList.add("egg-cracking");
+      dom.eggImage.src = "dino-egg-cracked.png";
+      playEffect(dom.fxCrack);
+      dom.hatchStatusText.textContent = "CRACK! SHELL SPLITTING...";
+    }, 680);
+
+    // Step 4, 5, 6, 7: Open egg, dust, sparkle, hatch burst, reveal letter set, Rexy points/celebrates
+    const t2 = setTimeout(() => {
+      if (token !== state.actionToken || state.phase !== "HATCHING") return;
+      dom.eggBox.classList.remove("egg-cracking");
+      dom.eggImage.src = "dino-egg-open.png";
+      playEffect(dom.fxDust);
+      playEffect(dom.fxSparkle);
+      playEffect(dom.fxHatchBurst);
+
+      const chosen = generateRoundLetterSets();
+      state.currentTarget = chosen;
+      state.history.push({ round: state.currentRound, target: chosen });
+
+      renderLetterSetsFrame(chosen);
+      setRexy("celebrating", `Look! Write "${chosen}" on your paper!`);
+      dom.hatchStatusText.textContent = "WRITE THE LETTERS ON YOUR PAPER!";
+
+      // Timer starts ONLY after the egg opens and the complete letter set is visible
+      state.timeLeft = state.timerSeconds;
+      startWritingTimer();
+    }, 1320);
+
+    state.hatchTimeouts.push(t1, t2);
+  }
+
+  function renderTimeupLetterPictures(targetStr) {
+    const box = document.getElementById("timeup-revealed-pictures");
+    if (!box) return;
+    box.innerHTML = "";
+
+    if (!targetStr) {
+      const placeholder = document.createElement("span");
+      placeholder.style.fontWeight = "700";
+      placeholder.style.color = "#78909c";
+      placeholder.textContent = "No letter set revealed yet";
+      box.appendChild(placeholder);
+      return;
+    }
+
+    const sets = targetStr.trim().split(/\s+/).filter(Boolean);
+    sets.forEach((pattern) => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "timeup-set-group";
+
+      for (const ch of pattern) {
+        const src = letterImagePath(ch);
+        if (!src) continue;
+        const img = document.createElement("img");
+        img.className = "timeup-letter-img";
+        img.src = src;
+        img.alt = ch;
+        groupEl.appendChild(img);
+      }
+
+      box.appendChild(groupEl);
+    });
+  }
+
+  function triggerTimeUp() {
+    clearPendingWork();
+    state.phase = "TIMEUP";
+    updateHeaderControls();
+
+    setRexy("timeup", "Time's up! Pencils down!");
+    dom.hatchStatusText.textContent = "TIME'S UP! TEACHER CHECK";
+    dom.timeupTargetText.textContent = state.currentTarget || "—";
+    renderTimeupLetterPictures(state.currentTarget);
+    dom.modalTimeup.classList.add("open");
+  }
+
+  function startNextRound() {
+    dom.modalTimeup.classList.remove("open");
+    clearPendingWork();
+
+    state.currentRound += 1;
+    state.timeLeft = state.timerSeconds;
+    state.currentTarget = null;
+    state.phase = "WAITING_HATCH";
+
+    dom.eggImage.src = "dino-egg.png";
+    renderLetterSetsFrame(null);
+    setRexy("thinking", `Round ${state.currentRound}! Ready to hatch the next egg?`);
+    dom.hatchStatusText.textContent = "CLICK HATCH EGG! TO REVEAL LETTERS";
+
+    updateHUD();
+    updateHeaderControls();
+    syncMusic();
+  }
+
+  function resetCurrentGame() {
+    clearPendingWork();
+    state.currentRound = 1;
+    state.timeLeft = state.timerSeconds;
+    state.currentTarget = null;
+    state.history = [];
+    state.phase = "WAITING_HATCH";
+
+    dom.eggImage.src = "dino-egg.png";
+    renderLetterSetsFrame(null);
+    setRexy("idle", "Fresh start! Click HATCH EGG! when ready.");
+    dom.hatchStatusText.textContent = "CLICK HATCH EGG! TO REVEAL LETTERS";
+
+    updateHUD();
+    updateHeaderControls();
+    syncMusic();
+  }
+
+  function openCelebrationScreen() {
+    clearPendingWork();
+    dom.modalTimeup.classList.remove("open");
+    dom.modalPause.classList.remove("open");
+    state.phase = "COMPLETE";
+    syncMusic();
+
+    dom.statsRounds.textContent = state.history.length;
+    dom.statsRevealed.textContent = state.history.length;
+    switchScreen("complete");
+  }
+
+  function returnToMainMenu() {
+    clearPendingWork();
+    dom.modalTimeup.classList.remove("open");
+    dom.modalPause.classList.remove("open");
+    state.phase = "MENU";
+    syncMusic();
+    switchScreen("menu");
+  }
+
+  function beginGameFromMenu() {
+    rebuildTargetPool();
+    clearPendingWork();
+    state.currentRound = 1;
+    state.timeLeft = state.timerSeconds;
+    state.currentTarget = null;
+    state.history = [];
+    state.phase = "WAITING_HATCH";
+    state.musicOn = true;
+
+    dom.eggImage.src = "dino-egg.png";
+    renderLetterSetsFrame(null);
+    setRexy("thinking", "Round 1! Click HATCH EGG! to begin.");
+    dom.hatchStatusText.textContent = "CLICK HATCH EGG! TO REVEAL LETTERS";
+
+    switchScreen("game");
+    updateHUD();
+    updateHeaderControls();
+    syncMusic();
+  }
+
+  // ==================== PAUSE & RESUME ====================
+  function pauseGame() {
+    if (state.phase !== "WRITING" && state.phase !== "WAITING_HATCH") return;
+    state.phaseBeforePause = state.phase;
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    state.phase = "PAUSED";
+    updateHeaderControls();
+    syncMusic();
+    dom.modalPause.classList.add("open");
+  }
+
+  function resumeGame() {
+    if (state.phase !== "PAUSED") return;
+    dom.modalPause.classList.remove("open");
+    const prev = state.phaseBeforePause || "WAITING_HATCH";
+    state.phaseBeforePause = null;
+    syncMusic();
+
+    if (prev === "WRITING" && state.timeLeft > 0) {
+      startWritingTimer();
+    } else {
+      state.phase = prev;
+      updateHeaderControls();
+    }
+  }
+
+  // ==================== CONFIRM & TEACHER CHECK DIALOG ====================
+  function showConfirm({ title, message, icon, showCancel, onConfirm }) {
+    dom.confirmTitle.textContent = title;
+    dom.confirmMessage.textContent = message;
+    dom.confirmIcon.src = icon || "icon-question.png";
+    dom.btnConfirmNo.style.display = showCancel ? "inline-flex" : "none";
+
+    dom.btnConfirmYes.onclick = () => {
+      dom.modalConfirm.classList.remove("open");
+      if (typeof onConfirm === "function") onConfirm();
+    };
+    dom.btnConfirmNo.onclick = () => {
+      dom.modalConfirm.classList.remove("open");
+    };
+
+    dom.modalConfirm.classList.add("open");
+  }
+
+  // ==================== SETTINGS WINDOW ====================
+  function normalizeDraftLetterSetRange() {
+    let minS = parseInt(dom.inputMinSets.value, 10);
+    let maxS = parseInt(dom.inputMaxSets.value, 10);
+    if (isNaN(minS) || minS < 1) minS = 1;
+    if (isNaN(maxS) || maxS < minS) maxS = minS;
+    state.draftMinLetterSets = minS;
+    state.draftMaxLetterSets = maxS;
+    dom.inputMinSets.value = minS;
+    dom.inputMaxSets.value = maxS;
+  }
+
+  function renderSettingsAlphabetAndPreview() {
+    dom.gridUpper.innerHTML = "";
+    dom.gridLower.innerHTML = "";
+
+    ALPHABET.forEach(upper => {
+      const lower = upper.toLowerCase();
+      const active = state.draftLetters.has(upper);
+
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = `alpha-tile-btn ${active ? "selected" : ""}`;
+      upBtn.setAttribute("aria-label", `Uppercase ${upper}`);
+      const upImg = document.createElement("img");
+      upImg.className = "alpha-choice-img";
+      upImg.src = letterImagePath(upper);
+      upImg.alt = upper;
+      upBtn.appendChild(upImg);
+      upBtn.addEventListener("click", () => toggleDraftLetter(upper));
+
+      const lowBtn = document.createElement("button");
+      lowBtn.type = "button";
+      lowBtn.className = `alpha-tile-btn ${active ? "selected" : ""}`;
+      lowBtn.setAttribute("aria-label", `Lowercase ${lower}`);
+      const lowImg = document.createElement("img");
+      lowImg.className = "alpha-choice-img";
+      lowImg.src = letterImagePath(lower);
+      lowImg.alt = lower;
+      lowBtn.appendChild(lowImg);
+      lowBtn.addEventListener("click", () => toggleDraftLetter(upper));
+
+      dom.gridUpper.appendChild(upBtn);
+      dom.gridLower.appendChild(lowBtn);
+    });
+
+    const n = state.draftLetters.size;
+    dom.settingsCountLabel.textContent = `${n} Base Letter${n === 1 ? "" : "s"} (${n * 5} Patterns | Sets: ${state.draftMinLetterSets}–${state.draftMaxLetterSets})`;
+    dom.settingsTimerDisplay.textContent = `${state.draftTimerSeconds}s`;
+    dom.inputMinSets.value = state.draftMinLetterSets;
+    dom.inputMaxSets.value = state.draftMaxLetterSets;
+    if (n > 0) dom.settingsValidationMsg.style.display = "none";
+
+    // Render Generated Letter Set Preview inside Settings using JPG images
+    dom.settingsLetterPreview.innerHTML = "";
+    const ordered = ALPHABET.filter(ch => state.draftLetters.has(ch));
+    if (ordered.length === 0) {
+      dom.settingsLetterPreview.textContent = "No base letters selected.";
+    } else {
+      ordered.forEach(ch => {
+        const formats = fiveFormatsFor(ch);
+        const row = document.createElement("div");
+        row.className = "preview-line";
+
+        const baseImg = document.createElement("img");
+        baseImg.src = letterImagePath(ch);
+        baseImg.alt = ch;
+        baseImg.style.height = "24px";
+        baseImg.style.width = "auto";
+        baseImg.style.objectFit = "contain";
+        row.appendChild(baseImg);
+
+        formats.forEach(pat => {
+          const patWrap = document.createElement("span");
+          patWrap.style.display = "inline-flex";
+          patWrap.style.alignItems = "center";
+          patWrap.style.gap = "2px";
+          patWrap.style.marginRight = "10px";
+          for (const c of pat) {
+            const img = document.createElement("img");
+            img.src = letterImagePath(c);
+            img.alt = c;
+            img.style.height = "22px";
+            img.style.width = "auto";
+            img.style.objectFit = "contain";
+            patWrap.appendChild(img);
+          }
+          row.appendChild(patWrap);
+        });
+
+        dom.settingsLetterPreview.appendChild(row);
+      });
+    }
+  }
+
+  function toggleDraftLetter(letter) {
+    if (state.draftLetters.has(letter)) {
+      state.draftLetters.delete(letter);
+    } else {
+      state.draftLetters.add(letter);
+    }
+    renderSettingsAlphabetAndPreview();
+  }
+
+  function openSettings() {
+    if (state.phase === "WRITING" || state.phase === "WAITING_HATCH") {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.phaseBeforePause = state.phase;
+      state.phase = "PAUSED";
+      updateHeaderControls();
+      syncMusic();
+    }
+
+    state.draftLetters = new Set(state.selectedLetters);
+    state.draftTimerSeconds = state.timerSeconds;
+    state.draftMinLetterSets = state.minLetterSets;
+    state.draftMaxLetterSets = state.maxLetterSets;
+    renderSettingsAlphabetAndPreview();
+    dom.modalSettings.classList.add("open");
+  }
+
+  function saveSettings() {
+    normalizeDraftLetterSetRange();
+    if (state.draftLetters.size === 0) {
+      dom.settingsValidationMsg.style.display = "block";
+      return;
+    }
+    state.selectedLetters = new Set(state.draftLetters);
+    state.timerSeconds = Math.max(1, state.draftTimerSeconds);
+    state.minLetterSets = state.draftMinLetterSets;
+    state.maxLetterSets = state.draftMaxLetterSets;
+    rebuildTargetPool();
+    dom.modalSettings.classList.remove("open");
+
+    if (state.phase === "MENU") {
+      updateHUD();
+    } else {
+      resetCurrentGame();
+    }
+  }
+
+  document.getElementById("btn-settings-min-sets-minus").addEventListener("click", () => {
+    state.draftMinLetterSets = Math.max(1, state.draftMinLetterSets - 1);
+    if (state.draftMaxLetterSets < state.draftMinLetterSets) {
+      state.draftMaxLetterSets = state.draftMinLetterSets;
+    }
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-settings-min-sets-plus").addEventListener("click", () => {
+    state.draftMinLetterSets += 1;
+    if (state.draftMaxLetterSets < state.draftMinLetterSets) {
+      state.draftMaxLetterSets = state.draftMinLetterSets;
+    }
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-settings-max-sets-minus").addEventListener("click", () => {
+    state.draftMaxLetterSets = Math.max(state.draftMinLetterSets, state.draftMaxLetterSets - 1);
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-settings-max-sets-plus").addEventListener("click", () => {
+    state.draftMaxLetterSets += 1;
+    renderSettingsAlphabetAndPreview();
+  });
+
+  dom.inputMinSets.addEventListener("change", () => {
+    let v = parseInt(dom.inputMinSets.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    state.draftMinLetterSets = v;
+    if (state.draftMaxLetterSets < v) state.draftMaxLetterSets = v;
+    renderSettingsAlphabetAndPreview();
+  });
+
+  dom.inputMaxSets.addEventListener("change", () => {
+    let v = parseInt(dom.inputMaxSets.value, 10);
+    if (isNaN(v) || v < state.draftMinLetterSets) v = state.draftMinLetterSets;
+    state.draftMaxLetterSets = v;
+    renderSettingsAlphabetAndPreview();
+  });
+
+  // ==================== ANSWER HISTORY MODAL ====================
+  function openHistory() {
+    dom.historyList.innerHTML = "";
+    dom.historyTotalBadge.textContent = `${state.history.length} Revealed`;
+
+    if (state.history.length === 0) {
+      dom.historyEmpty.style.display = "block";
+    } else {
+      dom.historyEmpty.style.display = "none";
+      state.history.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "history-card";
+        card.innerHTML = `
+          <span class="history-card-round">ROUND ${item.round}</span>
+          <span class="history-card-val">${item.target}</span>
+        `;
+        dom.historyList.appendChild(card);
+      });
+    }
+    dom.modalHistory.classList.add("open");
+  }
+
+  // ==================== EVENT WIRING ====================
+  dom.btnMusicMenu.addEventListener("click", toggleMusic);
+  dom.btnMusicGame.addEventListener("click", toggleMusic);
+
+  document.getElementById("btn-menu-start").addEventListener("click", beginGameFromMenu);
+  document.getElementById("btn-menu-settings").addEventListener("click", openSettings);
+  dom.btnGameSettings.addEventListener("click", openSettings);
+
+  dom.btnHatchEgg.addEventListener("click", hatchEgg);
+  dom.btnNextRound.addEventListener("click", startNextRound);
+  dom.btnTimeupNextRound.addEventListener("click", startNextRound);
+
+  dom.btnPauseResume.addEventListener("click", () => {
+    if (state.phase === "PAUSED") resumeGame();
+    else pauseGame();
+  });
+  document.getElementById("btn-modal-resume").addEventListener("click", resumeGame);
+
+  dom.btnTeacherCheck.addEventListener("click", () => {
+    showConfirm({
+      title: "TEACHER CHECK",
+      message: "Check students' papers for the displayed letter sets! Verify uppercase/lowercase accuracy and spacing.",
+      icon: "icon-pencil.png",
+      showCancel: false
+    });
+  });
+
+  document.getElementById("btn-timeup-check").addEventListener("click", () => {
+    showConfirm({
+      title: "TEACHER CHECK",
+      message: `Check students' written letter sets for "${state.currentTarget || ""}"!`,
+      icon: "icon-pencil.png",
+      showCancel: false
+    });
+  });
+
+  dom.btnResetGame.addEventListener("click", () => {
+    showConfirm({
+      title: "RESET GAME?",
+      message: "Reset Round to 1, clear answer history, and restore the intact Dino Egg?",
+      icon: "icon-volcano.png",
+      showCancel: true,
+      onConfirm: () => {
+        dom.modalTimeup.classList.remove("open");
+        dom.modalPause.classList.remove("open");
+        resetCurrentGame();
+      }
+    });
+  });
+
+  dom.btnCelebrateFinish.addEventListener("click", openCelebrationScreen);
+
+  dom.btnBackMenu.addEventListener("click", () => {
+    const isActive = state.phase === "WAITING_HATCH" || state.phase === "HATCHING" || state.phase === "WRITING" || state.phase === "PAUSED" || state.phase === "TIMEUP";
+    if (isActive) {
+      showConfirm({
+        title: "BACK TO MAIN MENU?",
+        message: "Stop the current round and return to the main menu?",
+        icon: "icon-question.png",
+        showCancel: true,
+        onConfirm: returnToMainMenu
+      });
+    } else {
+      returnToMainMenu();
+    }
+  });
+
+  dom.btnReviewAnswers.addEventListener("click", openHistory);
+  document.getElementById("btn-complete-review").addEventListener("click", openHistory);
+  document.getElementById("btn-close-history").addEventListener("click", () => {
+    dom.modalHistory.classList.remove("open");
+  });
+
+  document.getElementById("btn-clear-history").addEventListener("click", () => {
+    showConfirm({
+      title: "CLEAR HISTORY?",
+      message: "Are you sure you want to clear all recorded answer history?",
+      icon: "icon-question.png",
+      showCancel: true,
+      onConfirm: () => {
+        state.history = [];
+        openHistory();
+      }
+    });
+  });
+
+  document.getElementById("btn-complete-play-again").addEventListener("click", () => {
+    showConfirm({
+      title: "PLAY AGAIN?",
+      message: "Start a fresh game from Round 1 with saved settings and clear previous answer history?",
+      icon: "icon-star.png",
+      showCancel: true,
+      onConfirm: () => {
+        beginGameFromMenu();
+      }
+    });
+  });
+
+  document.getElementById("btn-complete-main-menu").addEventListener("click", returnToMainMenu);
+
+  // Settings controls
+  document.getElementById("btn-select-all").addEventListener("click", () => {
+    ALPHABET.forEach(ch => state.draftLetters.add(ch));
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-clear-all").addEventListener("click", () => {
+    state.draftLetters.clear();
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-timer-minus").addEventListener("click", () => {
+    if (state.draftTimerSeconds > 1) {
+      state.draftTimerSeconds -= 1;
+      renderSettingsAlphabetAndPreview();
+    }
+  });
+
+  document.getElementById("btn-timer-plus").addEventListener("click", () => {
+    state.draftTimerSeconds += 1;
+    renderSettingsAlphabetAndPreview();
+  });
+
+  document.getElementById("btn-save-settings").addEventListener("click", saveSettings);
+  document.getElementById("btn-settings-back").addEventListener("click", () => {
+    dom.modalSettings.classList.remove("open");
+    if (state.phase === "PAUSED") {
+      resumeGame();
+    }
+  });
+
+
+// ==================== IMPROVEMENT PART 3: AUDIO VOLUMES, WEIGHTED POINTS & REWARD POPUP ====================
+  const sfx = {
+    ctx: null,
+    ensureCtx() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+    playTone(freq, endFreq, duration, type = "triangle", gainPeak = 0.25, delay = 0) {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    },
+    buttonTap() {
+      // Friendly wooden marimba/jungle button pop
+      this.playTone(440, 660, 0.08, "triangle", 0.22, 0);
+      this.playTone(660, 880, 0.07, "sine", 0.16, 0.045);
+    },
+    timerTick(urgent = false) {
+      // Timer sound/effect set to 50% volume (noticeably louder than 20% background music)
+      if (urgent) {
+        this.playTone(784, 523, 0.12, "sawtooth", 0.50, 0);
+        this.playTone(1046, 784, 0.09, "triangle", 0.45, 0.06);
+      } else {
+        this.playTone(540, 470, 0.065, "triangle", 0.50, 0);
+      }
+    },
+    timerEnded() {
+      // Timer end horn at 50% volume
+      this.playTone(392, 293, 0.19, "sawtooth", 0.50, 0);
+      this.playTone(293, 196, 0.30, "triangle", 0.50, 0.16);
+    },
+    eggMoving() {
+      // Wiggle / roll sound while egg is moving/shaking
+      this.playTone(170, 250, 0.11, "triangle", 0.24, 0);
+      this.playTone(250, 165, 0.12, "triangle", 0.24, 0.12);
+      this.playTone(180, 270, 0.11, "triangle", 0.24, 0.25);
+    },
+    eggHatch() {
+      // Crack + cheerful dino hatch fanfare
+      this.playTone(220, 95, 0.12, "square", 0.22, 0);
+      this.playTone(523.25, 523.25, 0.12, "triangle", 0.28, 0.12);
+      this.playTone(659.25, 659.25, 0.12, "triangle", 0.28, 0.23);
+      this.playTone(783.99, 1046.5, 0.26, "triangle", 0.32, 0.34);
+    }
+  };
+
+  // Ensure initial background music volume is 20%
+  dom.bgMusic.volume = 0.20;
+
+  // Play button SFX on all game/music/stepper buttons
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest("button")) {
+      sfx.buttonTap();
+    }
+  });
+
+  // Points Window & Weighted Random Reward State
+  const ptsState = {
+    minPts: 1,
+    maxPts: 10,
+    sessionPoints: 0,
+    roundRewardAwarded: false, // Prevents duplicate rewards from rapid or repeated egg clicks
+    popupTimeoutId: null,
+    eggs: Array.from({ length: 10 }, (_, i) => ({
+      index: i + 1,
+      file: `egg${i + 1}.png`,
+      revealedPoints: null,
+      hideTimerId: null
+    }))
+  };
+
+  const ptsDom = {
+    backdrop: document.getElementById("modal-timeup"),
+    leftTimeup: document.getElementById("timeup-left-panel"),
+    rightPoints: document.getElementById("modal-points"),
+    grid: document.getElementById("ten-eggs-grid"),
+    settingsMinInput: document.getElementById("input-settings-min-pts"),
+    settingsMaxInput: document.getElementById("input-settings-max-pts"),
+    activeRangeLabel: document.getElementById("points-active-range-label"),
+    sessionTotal: document.getElementById("points-session-total"),
+    lastPick: document.getElementById("points-last-pick"),
+    hudPoints: document.getElementById("hud-points"),
+    rewardPopup: document.getElementById("egg-reward-popup")
+  };
+
+  function syncSessionPointsDisplay() {
+    if (ptsDom.hudPoints) {
+      ptsDom.hudPoints.textContent = `${ptsState.sessionPoints}`;
+    }
+    if (ptsDom.sessionTotal) {
+      ptsDom.sessionTotal.textContent = `Session Points: ${ptsState.sessionPoints} pts`;
+    }
+  }
+
+  function showEggRewardPopup(points) {
+    if (!ptsDom.rewardPopup) return;
+    if (ptsState.popupTimeoutId !== null) {
+      clearTimeout(ptsState.popupTimeoutId);
+      ptsState.popupTimeoutId = null;
+    }
+    ptsDom.rewardPopup.textContent = `+${points}`;
+    ptsDom.rewardPopup.classList.remove("show", "jackpot");
+    if (points >= ptsState.maxPts && ptsState.maxPts > ptsState.minPts) {
+      ptsDom.rewardPopup.classList.add("jackpot");
+    }
+    void ptsDom.rewardPopup.offsetWidth;
+    ptsDom.rewardPopup.classList.add("show");
+
+    ptsState.popupTimeoutId = setTimeout(() => {
+      ptsDom.rewardPopup.classList.remove("show", "jackpot");
+      ptsState.popupTimeoutId = null;
+    }, 2000);
+  }
+
+  function hideEggRewardPopup() {
+    if (!ptsDom.rewardPopup) return;
+    if (ptsState.popupTimeoutId !== null) {
+      clearTimeout(ptsState.popupTimeoutId);
+      ptsState.popupTimeoutId = null;
+    }
+    ptsDom.rewardPopup.classList.remove("show", "jackpot");
+  }
+
+  // Weighted random selection:
+  // Smaller point values appear most frequently, medium values occasionally,
+  // larger values rarely, and the highest point value is a special rare surprise.
+  function rollWeightedPointsInRange() {
+    const minV = ptsState.minPts;
+    const maxV = ptsState.maxPts;
+    if (maxV <= minV) return minV;
+
+    const span = maxV - minV;
+    const candidates = [];
+    let totalWeight = 0;
+
+    for (let val = minV; val <= maxV; val++) {
+      const progress = (val - minV) / span; // 0.0 at minPts -> 1.0 at maxPts
+      // Exponential decay weight: minPts gets ~100, mid gets ~15, top surprise gets ~2.5
+      let weight = Math.pow(1 - progress * 0.78, 3.1) * 100 + 2.5;
+      if (val === maxV) {
+        weight = Math.min(weight, 3.0); // Keep top jackpot genuinely rare
+      }
+      candidates.push({ val, weight });
+      totalWeight += weight;
+    }
+
+    let roll = Math.random() * totalWeight;
+    for (const item of candidates) {
+      roll -= item.weight;
+      if (roll <= 0) return item.val;
+    }
+    return minV;
+  }
+
+  // Hook timer ticks & timer-end SFX into HUD update + timeup
+  const origUpdateHUD = updateHUD;
+  let lastTickSec = null;
+  updateHUD = function() {
+    origUpdateHUD();
+    syncSessionPointsDisplay();
+    const sec = Math.max(0, Math.ceil(state.timeLeft));
+    if (state.phase === "WRITING" && sec > 0 && sec !== lastTickSec) {
+      lastTickSec = sec;
+      sfx.timerTick(sec <= 5);
+    } else if (state.phase !== "WRITING") {
+      lastTickSec = null;
+    }
+  };
+
+  const origTriggerTimeUp = triggerTimeUp;
+  triggerTimeUp = function() {
+    sfx.timerEnded();
+    renderTenEggs();
+    origTriggerTimeUp();
+  };
+
+  // Hook egg moving, egg hatch SFX, and single-reward weighted +N popup into hatchEgg
+  const origHatchEgg = hatchEgg;
+  hatchEgg = function() {
+    if (state.phase !== "WAITING_HATCH" || !state.targetPool.length) return;
+    if (ptsState.roundRewardAwarded) return;
+
+    // Lock immediately so rapid clicks on the egg or HATCH EGG! button cannot trigger duplicate rewards
+    ptsState.roundRewardAwarded = true;
+    const awarded = rollWeightedPointsInRange();
+
+    sfx.eggMoving();
+    const movePulse1 = setTimeout(() => { if (state.phase === "HATCHING") sfx.eggMoving(); }, 360);
+    const hatchSound = setTimeout(() => {
+      if (state.phase === "HATCHING") {
+        sfx.eggHatch();
+        ptsState.sessionPoints += awarded;
+        syncSessionPointsDisplay();
+        showEggRewardPopup(awarded);
+      }
+    }, 1320);
+
+    origHatchEgg();
+    state.hatchTimeouts.push(movePulse1, hatchSound);
+  };
+
+  // Clicking the Dinosaur Egg directly also hatches it (guarded against double clicks)
+  dom.eggBox.addEventListener("click", () => {
+    if (state.phase === "WAITING_HATCH" && !ptsState.roundRewardAwarded) {
+      hatchEgg();
+    }
+  });
+
+  // Reset roundRewardAwarded and hide popup on Next Round, Reset Game, or Start Game
+  const origStartNextRound = startNextRound;
+  startNextRound = function() {
+    ptsState.roundRewardAwarded = false;
+    hideEggRewardPopup();
+    origStartNextRound();
+  };
+  dom.btnNextRound.onclick = startNextRound;
+  dom.btnTimeupNextRound.onclick = startNextRound;
+
+  const origResetCurrentGame = resetCurrentGame;
+  resetCurrentGame = function() {
+    ptsState.roundRewardAwarded = false;
+    ptsState.sessionPoints = 0;
+    hideEggRewardPopup();
+    syncSessionPointsDisplay();
+    origResetCurrentGame();
+  };
+
+  const origBeginGameFromMenu = beginGameFromMenu;
+  beginGameFromMenu = function() {
+    ptsState.roundRewardAwarded = false;
+    ptsState.sessionPoints = 0;
+    hideEggRewardPopup();
+    syncSessionPointsDisplay();
+    origBeginGameFromMenu();
+  };
+  document.getElementById("btn-menu-start").onclick = beginGameFromMenu;
+
+  function normalizeSettingsPointInputs() {
+    let minV = parseInt(ptsDom.settingsMinInput.value, 10);
+    let maxV = parseInt(ptsDom.settingsMaxInput.value, 10);
+    if (isNaN(minV)) minV = 0;
+    if (isNaN(maxV)) maxV = minV;
+    if (maxV < minV) maxV = minV;
+    ptsDom.settingsMinInput.value = minV;
+    ptsDom.settingsMaxInput.value = maxV;
+    return { minV, maxV };
+  }
+
+  function applySettingsPointRange() {
+    const { minV, maxV } = normalizeSettingsPointInputs();
+    ptsState.minPts = minV;
+    ptsState.maxPts = maxV;
+    if (ptsDom.activeRangeLabel) {
+      ptsDom.activeRangeLabel.textContent = `${ptsState.minPts} to ${ptsState.maxPts}`;
+    }
+  }
+
+  function renderTenEggs() {
+    syncSessionPointsDisplay();
+    if (ptsDom.activeRangeLabel) {
+      ptsDom.activeRangeLabel.textContent = `${ptsState.minPts} to ${ptsState.maxPts}`;
+    }
+    ptsDom.grid.innerHTML = "";
+
+    ptsState.eggs.forEach((eggObj) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `choice-egg-card ${eggObj.revealedPoints !== null ? "picked" : ""}`;
+      card.innerHTML = `
+        <span class="choice-egg-label">EGG ${eggObj.index}</span>
+        <img src="${eggObj.file}" alt="Egg ${eggObj.index}" onerror="this.src='dino-egg.png'" />
+        <span class="choice-egg-score">${eggObj.revealedPoints !== null ? `+${eggObj.revealedPoints}` : "?"}</span>
+      `;
+
+      card.addEventListener("click", () => {
+        if (eggObj.hideTimerId !== null) {
+          clearTimeout(eggObj.hideTimerId);
+          eggObj.hideTimerId = null;
+        }
+        sfx.eggMoving();
+        const awarded = rollWeightedPointsInRange();
+        eggObj.revealedPoints = awarded;
+        ptsState.sessionPoints += awarded;
+        sfx.eggHatch();
+        ptsDom.lastPick.textContent = `Egg ${eggObj.index} hatched +${awarded}! (Range: ${ptsState.minPts} to ${ptsState.maxPts})`;
+        renderTenEggs();
+
+        // Automatically hide the revealed egg points after 1 second without clicking Reset
+        eggObj.hideTimerId = setTimeout(() => {
+          eggObj.revealedPoints = null;
+          eggObj.hideTimerId = null;
+          renderTenEggs();
+        }, 1000);
+      });
+
+      ptsDom.grid.appendChild(card);
+    });
+  }
+
+  // Sync Settings point range inputs whenever Settings opens or saves
+  const origOpenSettings = openSettings;
+  openSettings = function() {
+    ptsDom.settingsMinInput.value = ptsState.minPts;
+    ptsDom.settingsMaxInput.value = ptsState.maxPts;
+    origOpenSettings();
+  };
+
+  const origSaveSettings = saveSettings;
+  saveSettings = function() {
+    if (state.draftLetters.size === 0) {
+      origSaveSettings();
+      return;
+    }
+    applySettingsPointRange();
+    origSaveSettings();
+  };
+  document.getElementById("btn-save-settings").onclick = saveSettings;
+  document.getElementById("btn-menu-settings").onclick = openSettings;
+  dom.btnGameSettings.onclick = openSettings;
+
+  // Header "POINTS EGGS" button opens the Time's Up (left) + Points (right) window anytime
+  document.getElementById("btn-points-eggs").addEventListener("click", () => {
+    dom.timeupTargetText.textContent = state.currentTarget || "—";
+    renderTimeupLetterPictures(state.currentTarget);
+    renderTenEggs();
+    ptsDom.backdrop.classList.add("open");
+  });
+
+  document.getElementById("btn-close-points").addEventListener("click", () => {
+    ptsDom.backdrop.classList.remove("open");
+  });
+
+  document.getElementById("btn-settings-min-pts-minus").addEventListener("click", () => {
+    const { minV } = normalizeSettingsPointInputs();
+    ptsDom.settingsMinInput.value = minV - 1;
+    normalizeSettingsPointInputs();
+  });
+  document.getElementById("btn-settings-min-pts-plus").addEventListener("click", () => {
+    const { minV } = normalizeSettingsPointInputs();
+    ptsDom.settingsMinInput.value = minV + 1;
+    normalizeSettingsPointInputs();
+  });
+  document.getElementById("btn-settings-max-pts-minus").addEventListener("click", () => {
+    const { maxV } = normalizeSettingsPointInputs();
+    ptsDom.settingsMaxInput.value = maxV - 1;
+    normalizeSettingsPointInputs();
+  });
+  document.getElementById("btn-settings-max-pts-plus").addEventListener("click", () => {
+    const { maxV } = normalizeSettingsPointInputs();
+    ptsDom.settingsMaxInput.value = maxV + 1;
+    normalizeSettingsPointInputs();
+  });
+  ptsDom.settingsMinInput.addEventListener("change", normalizeSettingsPointInputs);
+  ptsDom.settingsMaxInput.addEventListener("change", normalizeSettingsPointInputs);
+
+  document.getElementById("btn-reset-eggs-board").addEventListener("click", () => {
+    ptsState.eggs.forEach(e => {
+      if (e.hideTimerId !== null) { clearTimeout(e.hideTimerId); e.hideTimerId = null; }
+      e.revealedPoints = null;
+    });
+    ptsDom.lastPick.textContent = "Fresh eggs ready! Tap any Dino Egg (Egg 1 – Egg 10) for random points.";
+    renderTenEggs();
+  });
+
+  document.getElementById("btn-reset-session-pts").addEventListener("click", () => {
+    ptsState.sessionPoints = 0;
+    ptsState.eggs.forEach(e => {
+      if (e.hideTimerId !== null) { clearTimeout(e.hideTimerId); e.hideTimerId = null; }
+      e.revealedPoints = null;
+    });
+    ptsDom.lastPick.textContent = "Session points reset to 0! Tap an egg to award random points.";
+    renderTenEggs();
+  });
+
+  // Initialize pool on load
+  rebuildTargetPool();
+  updateHUD();
+})();
+</script>
+</body>
+</html>
